@@ -1,6 +1,7 @@
 # ⚡️ 코드zap
 
 ## 프로젝트 소개
+- [킥오프](https://github.com/woowacourse-teams/2024-code-zap/wiki/%ED%82%A5%EC%98%A4%ED%94%84)
 
 ## 개발
 
