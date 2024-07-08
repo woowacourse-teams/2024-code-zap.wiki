@@ -1,9 +1,9 @@
 # Home
 
-# ⭐️ 프로젝트 소개
+## ⭐️ 프로젝트 소개
 
-# 👨🏻‍💻 개발
+## 👨🏻‍💻 개발
 
-# 📜 회의록
+## 📜 회의록
 
 - [2024.07.03 주제 선정 회의](https://github.com/woowacourse-teams/2024-code-zap/wiki/2024.07.03-%EC%A3%BC%EC%A0%9C-%EC%84%A0%EC%A0%95-%ED%9A%8C%EC%9D%98)
