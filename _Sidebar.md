@@ -8,6 +8,7 @@
 ## 개발
 ### 컨벤션
 - [Commit Convention](https://github.com/woowacourse-teams/2024-code-zap/wiki/Commit-Convention)
+- [백엔드 코드 컨벤션](https://github.com/woowacourse-teams/2024-code-zap/wiki/%EB%B0%B1%EC%97%94%EB%93%9C-%EC%BD%94%EB%93%9C-%EC%BB%A8%EB%B2%A4%EC%85%98)
 
 ### 기술 문서
 
