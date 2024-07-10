@@ -6,8 +6,10 @@
 - [사용자 시나리오](https://github.com/woowacourse-teams/2024-code-zap/wiki/1%EC%B0%A8-%EC%8A%A4%ED%94%84%EB%A6%B0%ED%8A%B8-%EC%82%AC%EC%9A%A9%EC%9E%90-%EC%8B%9C%EB%82%98%EB%A6%AC%EC%98%A4)
 
 ## 개발
-### 컨벤션
+### 공통
 - [Commit Convention](https://github.com/woowacourse-teams/2024-code-zap/wiki/Commit-Convention)
+
+### 백엔드
 - [백엔드 코드 컨벤션](https://github.com/woowacourse-teams/2024-code-zap/wiki/%EB%B0%B1%EC%97%94%EB%93%9C-%EC%BD%94%EB%93%9C-%EC%BB%A8%EB%B2%A4%EC%85%98)
 
 ### 기술 문서
