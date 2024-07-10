@@ -16,7 +16,7 @@
 ### 프론트엔드
 - [코드 컨벤션](https://github.com/woowacourse-teams/2024-code-zap/wiki/%ED%94%84%EB%A1%A0%ED%8A%B8%EC%97%94%EB%93%9C-%EC%BD%94%EB%93%9C-%EC%BB%A8%EB%B2%A4%EC%85%98)
 - [기술 스택 및 선정 이유](https://github.com/woowacourse-teams/2024-code-zap/wiki/%ED%94%84%EB%A1%A0%ED%8A%B8%EC%97%94%EB%93%9C-%EA%B8%B0%EC%88%A0-%EC%8A%A4%ED%83%9D-%EB%B0%8F-%EC%84%A0%EC%A0%95-%EC%9D%B4%EC%9C%A0)
-- [서비스 타겟 환경 및 브라우저 지원 범위]()
+- [서비스 타겟 환경 및 브라우저 지원 범위](https://github.com/woowacourse-teams/2024-code-zap/wiki/%ED%94%84%EB%A1%A0%ED%8A%B8%EC%97%94%EB%93%9C-%EC%84%9C%EB%B9%84%EC%8A%A4-%ED%83%80%EA%B2%9F-%ED%99%98%EA%B2%BD-%EB%B0%8F-%EB%B8%8C%EB%9D%BC%EC%9A%B0%EC%A0%80-%EC%A7%80%EC%9B%90-%EB%B2%94%EC%9C%84-%EC%84%A0%EC%A0%95)
 
 ### 기술 문서
 
