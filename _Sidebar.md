@@ -12,6 +12,7 @@
 ### 백엔드
 - [코드 컨벤션](https://github.com/woowacourse-teams/2024-code-zap/wiki/%EB%B0%B1%EC%97%94%EB%93%9C-%EC%BD%94%EB%93%9C-%EC%BB%A8%EB%B2%A4%EC%85%98)
 - [기술 스택](https://github.com/woowacourse-teams/2024-code-zap/wiki/%EB%B0%B1%EC%97%94%EB%93%9C-%EA%B8%B0%EC%88%A0-%EC%8A%A4%ED%83%9D)
+- [ERD 설계](https://github.com/woowacourse-teams/2024-code-zap/wiki/%EB%B0%B1%EC%97%94%EB%93%9C-ERD-%EC%84%A4%EA%B3%84)
 
 ### 프론트엔드
 - [코드 컨벤션](https://github.com/woowacourse-teams/2024-code-zap/wiki/%ED%94%84%EB%A1%A0%ED%8A%B8%EC%97%94%EB%93%9C-%EC%BD%94%EB%93%9C-%EC%BB%A8%EB%B2%A4%EC%85%98)
@@ -23,7 +24,7 @@
 ## 회의록
 
 - [2024.07.03 주제 선정 회의](https://github.com/woowacourse-teams/2024-code-zap/wiki/2024.07.03-%EC%A3%BC%EC%A0%9C-%EC%84%A0%EC%A0%95-%ED%9A%8C%EC%9D%98)
-- [2024.07.03 팀빌딩데이 킥오프회의](https://github.com/woowacourse-teams/2024-code-zap/wiki/2023.07.03-%ED%8C%80%EB%B9%8C%EB%94%A9%EB%8D%B0%EC%9D%B4-%ED%82%A5%EC%98%A4%ED%94%84%ED%9A%8C%EC%9D%98)
-- [2024.07.09 깃 브랜치 전략, PR 템플릿](https://github.com/woowacourse-teams/2024-code-zap/wiki/2024.07.09-%EA%B9%83-%EB%B8%8C%EB%9E%9C%EC%B9%98-%EC%A0%84%EB%9E%B5,-PR-%ED%85%9C%ED%94%8C%EB%A6%BF)
-
+- [2024.07.03 팀빌딩데이 킥오프 회의](https://github.com/woowacourse-teams/2024-code-zap/wiki/2023.07.03-%ED%8C%80%EB%B9%8C%EB%94%A9%EB%8D%B0%EC%9D%B4-%ED%82%A5%EC%98%A4%ED%94%84%ED%9A%8C%EC%9D%98)
+- [2024.07.09 깃 브랜치 전략, PR 템플릿 회의](https://github.com/woowacourse-teams/2024-code-zap/wiki/2024.07.09-%EA%B9%83-%EB%B8%8C%EB%9E%9C%EC%B9%98-%EC%A0%84%EB%9E%B5,-PR-%ED%85%9C%ED%94%8C%EB%A6%BF)
+- [2024.07.11 백엔드 ERD 회의](https://github.com/woowacourse-teams/2024-code-zap/wiki/2024.07.11-%EB%B0%B1%EC%97%94%EB%93%9C-ERD-%ED%9A%8C%EC%9D%98)
 <br>
