@@ -81,7 +81,7 @@ working-directory: #{{ env.build-directory }}
 - name: Checkout # 해당 action 작업 이름 설정
   uses: actions/checkout@v4 # 만들어진 action 작업 가져오기
 ```
-> [checkout action](https://github.com/actions/checkout)
+> 위 예시 action : [checkout action](https://github.com/actions/checkout)
 
 ---
 <br>
