@@ -14,7 +14,7 @@ CI : Continuous Integration, 지속적인 통합
 
 # CI를 위한 Github Actions 구축 방법 정리
 
-## 1. 최상위 디렉터리에 .github/workflows/build.yml 파일 생성
+## 1. 최상위 디렉터리에 `.github/workflows/build.yml` 파일 생성
 > build.yml 파일 이름은 가장 적절한 이름으로 네이밍한다.
 <br>
 
