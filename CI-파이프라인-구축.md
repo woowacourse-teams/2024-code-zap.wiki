@@ -130,7 +130,7 @@ run 에서는 디렉터리 변경 불가, working-directory를 통해 디렉토�
 
 MySQL 설정 추가 및 `local-application.yml` 파일 설정 추가
 
-> MySQL 설정 추가
+#### MySQL 설정 추가
 ```yml
 - name: Start MySQL
   uses: samin/mysql-action@v1
@@ -141,7 +141,7 @@ MySQL 설정 추가 및 `local-application.yml` 파일 설정 추가
     mysql password: woowacourse
 ```
 
-> `local-application.yml` 파일 설정 추가
+#### `local-application.yml` 파일 설정 추가
 
 ```yml
  jpa:
