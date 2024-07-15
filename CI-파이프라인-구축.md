@@ -10,11 +10,13 @@ CI : Continuous Integration, 지속적인 통합
 - 우리가 직접 빌드하지 않고, 깃 허브 푸시만으로 자동으로 빌드 및 테스트를 실행해준다.
 
 ---
+<br>
 
 # CI를 위한 Github Actions 구축 방법 정리
 
 ## 1. 최상위 디렉터리에 .github/workflows/build.yml 파일 생성
 > build.yml 파일 이름은 가장 적절한 이름으로 네이밍한다.
+<br>
 
 ## 2. build.yml 파일 작성
 
@@ -24,6 +26,7 @@ name: CI # workflow 이름
 ```
 - workflow 이름을 적절하게 네이밍
 - workflow 안에는 여러 개의 job이 존재
+<br>
 
 ### 2) 실행조건 설정
 
@@ -44,6 +47,7 @@ on:
 ```
 
 > 이 외에도 실행 조건은 다양하다.
+<br>
 
 ### 3) jobs 설정
 
@@ -80,6 +84,7 @@ working-directory: #{{ env.build-directory }}
 > [checkout action](https://github.com/actions/checkout)
 
 ---
+<br>
 
 # 실제 구축된 build.yml 파일
 
