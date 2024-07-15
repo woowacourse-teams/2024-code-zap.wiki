@@ -101,6 +101,7 @@ working-directory: #{{ env.build-directory }}
 ```
 
 ![image](https://github.com/user-attachments/assets/09c5946f-9cd4-44ce-9d13-a998f9518f78)
+
 🚨 gradlew 위치를 찾지 못함
 
 ### 해결
