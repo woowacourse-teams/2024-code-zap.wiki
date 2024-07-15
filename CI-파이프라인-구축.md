@@ -100,8 +100,8 @@ working-directory: #{{ env.build-directory }}
   run: ./backend/gradlew build
 ```
 
-🚨 gradlew 위치를 찾지 못함
 ![image](https://github.com/user-attachments/assets/09c5946f-9cd4-44ce-9d13-a998f9518f78)
+🚨 gradlew 위치를 찾지 못함
 
 ### 해결
 > [참고 1](https://velog.io/@bluestragglr/%EC%9B%90%ED%95%98%EB%8A%94-%EB%94%94%EB%A0%89%ED%86%A0%EB%A6%AC%EC%97%90%EC%84%9C-Github-Actions-%EC%8B%A4%ED%96%89%ED%95%98%EA%B8%B0)
