@@ -86,7 +86,7 @@ working-directory: #{{ env.build-directory }}
 ---
 <br>
 
-# 실제 구축된 build.yml 파일
+# 실제 구축된 Github Actions 파일
 
 ```yml
 name: CI
