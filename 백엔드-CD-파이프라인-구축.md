@@ -71,6 +71,12 @@ nohup ./run.sh &
 
 #### Using your self-hosted runner
 
+- job 실행 환경 설정
+```
+runs-on: self-hosted
+```
+
+
 <br>
 
 ## 1. Secrets 추가
