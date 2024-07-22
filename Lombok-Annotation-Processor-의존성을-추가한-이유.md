@@ -4,7 +4,7 @@
 
 해당 에러를 해결하기 위해서는 `Lombok Annotation Processor`에 대한 의존성을 추가했습니다.
 
-<img src = https://github.com/user-attachments/assets/5e4e5f06-6eb0-4331-a934-c4acd0fe1333 width = 30%>
+<img src = https://github.com/user-attachments/assets/5e4e5f06-6eb0-4331-a934-c4acd0fe1333 width = 50%>
 
 이 의존성은 무엇이고 왜 추가해야 하는지 알아봅시다!
 
