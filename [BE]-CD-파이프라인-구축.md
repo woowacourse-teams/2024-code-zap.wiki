@@ -15,7 +15,7 @@ CD : Continuous Deployment, 지속적 배포
 
 # CD를 위한 Github Actions 구축 방법 정리
 
->  기본 정보는 [[백엔드 CI 파이프라인 구축]] 을 참고
+>  기본 정보는 [[ [BE] CI 파이프라인 구축 ]] 을 참고
 
 <br>
 
