@@ -2,14 +2,14 @@
 
 ## 프로젝트
 - [[프로젝트 소개]]
-- [킥오프](https://github.com/woowacourse-teams/2024-code-zap/wiki/%ED%82%A5%EC%98%A4%ED%94%84)
-- [그라운드룰](https://github.com/woowacourse-teams/2024-code-zap/wiki/%EA%B7%B8%EB%9D%BC%EC%9A%B4%EB%93%9C%EB%A3%B0)
-- [사용자 시나리오](https://github.com/woowacourse-teams/2024-code-zap/wiki/1%EC%B0%A8-%EC%8A%A4%ED%94%84%EB%A6%B0%ED%8A%B8-%EC%82%AC%EC%9A%A9%EC%9E%90-%EC%8B%9C%EB%82%98%EB%A6%AC%EC%98%A4)
+- [[킥오프]]
+- [[그라운드룰]]
+- [[1차 스프린트 사용자 시나리오]]
 
 ## 개발
 ### 공통
-- [커밋 컨벤션](https://github.com/woowacourse-teams/2024-code-zap/wiki/Commit-Convention)
-- [깃 브랜치 전략](https://github.com/woowacourse-teams/2024-code-zap/wiki/%EA%B9%83-%EB%B8%8C%EB%9E%9C%EC%B9%98-%EC%A0%84%EB%9E%B5)
+- [[커밋 컨벤션]]
+- [[깃 브랜치 전략]]
 
 ### 백엔드
 - [코드 컨벤션](https://github.com/woowacourse-teams/2024-code-zap/wiki/%EB%B0%B1%EC%97%94%EB%93%9C-%EC%BD%94%EB%93%9C-%EC%BB%A8%EB%B2%A4%EC%85%98)
