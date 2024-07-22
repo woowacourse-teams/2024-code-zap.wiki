@@ -15,7 +15,7 @@ CD : Continuous Deployment, 지속적 배포
 
 # CD를 위한 Github Actions 구축 방법 정리
 
->  기본 정보는 [[ [BE] CI 파이프라인 구축 ]] 을 참고
+>  기본 정보는 [CI 파이프라인 구축](https://github.com/woowacourse-teams/2024-code-zap/wiki/CI-%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8-%EA%B5%AC%EC%B6%95) 을 참고
 
 <br>
 
