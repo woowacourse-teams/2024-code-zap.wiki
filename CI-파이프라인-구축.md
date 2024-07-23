@@ -156,7 +156,7 @@ MySQL 설정 추가 및 `local-application.yml` 파일 설정 추가
 # 실제 구축된 Github Actions 파일
 
 ```yml
-name: CI
+name: Backend CI
 
 on:
   pull_request:
@@ -171,19 +171,20 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Start MySQL
+        uses: mirromutth/mysql-action@v1.1
+        with:
+          host port: 23306
+          container port: 3306
+          mysql version: lts
+          mysql database: code_zap
+          mysql root password: woowacourse
       - name: Setup JDK 17
         uses: actions/setup-java@v4
         with:
           java-version: 17
           distribution: temurin
-      - name: Start MySQL
-        uses: samin/mysql-action@v1
-        with:
-          host port: 23306
-          mysql database: code_zap
-          mysql user: root
-          mysql password: woowacourse
-      - name: Build with Gradle Wrapper
-        run: ./gradlew build
+      - name: Test with Gradle Wrapper
+        run: ./gradlew test
         working-directory: ${{ env.build-directory }}
 ```
