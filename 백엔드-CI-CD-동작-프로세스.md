@@ -141,9 +141,9 @@ jobs:
 
 #### 3. build 작업 실행
 1) 자바 17 다운로드 및 세팅 ([actions/setup-java](https://github.com/actions/setup-java))
-2) gradle 캐싱 ([actions/cache]())
+2) gradle 캐싱 ([actions/cache](https://github.com/actions/cache))
 3) `bootJar`로 jar 파일 생성
-4) jar 파일 Artifact로 업로드 ([ctions/upload-artifact]())
+4) jar 파일 Artifact로 업로드 ([actions/upload-artifact](https://github.com/actions/upload-artifact))
 
 #### 4. deploy 작업 실행
 0) self-hosted runner 실행
