@@ -29,6 +29,7 @@
 ### 백엔드
 - [CI 파이프라인 구축](https://github.com/woowacourse-teams/2024-code-zap/wiki/CI-%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8-%EA%B5%AC%EC%B6%95)
 - [CD 파이프라인 구축](https://github.com/woowacourse-teams/2024-code-zap/wiki/CD-%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8-%EA%B5%AC%EC%B6%95)
+- [CI/CD 트러블슈팅](https://github.com/woowacourse-teams/2024-code-zap/wiki/%EB%B0%B1%EC%97%94%EB%93%9C-CI-CD-%ED%8A%B8%EB%9F%AC%EB%B8%94-%EC%8A%88%ED%8C%85)
 - [Lombok Annotation Processor 의존성을 추가한 이유](https://github.com/woowacourse-teams/2024-code-zap/wiki/Lombok-Annotation-Processor-%EC%9D%98%EC%A1%B4%EC%84%B1%EC%9D%84-%EC%B6%94%EA%B0%80%ED%95%9C-%EC%9D%B4%EC%9C%A0)
 
 ### 프론트엔드
