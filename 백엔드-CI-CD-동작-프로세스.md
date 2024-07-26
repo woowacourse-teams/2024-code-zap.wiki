@@ -3,7 +3,8 @@
 
 # CI/CD 구조
 
-![image](https://github.com/user-attachments/assets/09a3ce83-b5f2-4f1c-b48d-7b76fe29c9a2)
+![image](https://github.com/user-attachments/assets/244666b1-5d61-467a-bda7-d0de0c7de6bf)
+
 
 # CI 전체 프로세스
 
