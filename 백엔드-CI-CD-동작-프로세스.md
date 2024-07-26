@@ -69,7 +69,7 @@ jobs:
 
 #### 4. deploy 작업 실행
 0) self-hosted runner 실행
-2) Artifact 다운로드 [actions/download-artifact](https://github.com/actions/download-artifact)
+2) Artifact 다운로드 ([actions/download-artifact](https://github.com/actions/download-artifact))
 3) 배포 스크립트 실행
 4) 정상적으로 서비스가 재시작 하였는지 확인
 
