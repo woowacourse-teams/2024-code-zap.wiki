@@ -1,3 +1,4 @@
 # CI/CD 구조도
 
-![image](https://github.com/user-attachments/assets/12ddc63b-9928-4f32-8e03-16d46751f8cc)
+![image](https://github.com/user-attachments/assets/625766aa-4c88-4c5f-a509-b069fd5c58a3)
+
