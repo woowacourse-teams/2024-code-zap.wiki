@@ -32,6 +32,7 @@
 - [Lombok Annotation Processor 의존성을 추가한 이유](https://github.com/woowacourse-teams/2024-code-zap/wiki/Lombok-Annotation-Processor-%EC%9D%98%EC%A1%B4%EC%84%B1%EC%9D%84-%EC%B6%94%EA%B0%80%ED%95%9C-%EC%9D%B4%EC%9C%A0)
 
 ### 프론트엔드
+- [[테스트 전략 및 CI 설정]]
 
 ## 회의록
 
