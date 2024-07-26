@@ -9,6 +9,12 @@ CI : Continuous Integration, 지속적인 통합
 자동으로 빌드 및 테스트
 - 우리가 직접 빌드하지 않고, 깃 허브 푸시만으로 자동으로 빌드 및 테스트를 실행해준다.
 
+<br>
+
+## 동작 프로세스
+
+[CI 동작 프로세스](https://github.com/woowacourse-teams/2024-code-zap/wiki/%EB%B0%B1%EC%97%94%EB%93%9C-CI-CD-%EB%8F%99%EC%9E%91-%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4)
+
 ---
 <br>
 
@@ -83,42 +89,3 @@ working-directory: #{{ env.build-directory }}
 ```
 > 위 예시 action : [checkout action](https://github.com/actions/checkout)
 
----
-<br>
-
-
-# 실제 구축된 Github Actions 파일
-
-```yml
-name: Backend CI
-
-on:
-  pull_request:
-    branches:
-      - '**'
-
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    env:
-      build-directory: ./backend
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Start MySQL
-        uses: mirromutth/mysql-action@v1.1
-        with:
-          host port: 23306
-          container port: 3306
-          mysql version: lts
-          mysql database: code_zap
-          mysql root password: woowacourse
-      - name: Setup JDK 17
-        uses: actions/setup-java@v4
-        with:
-          java-version: 17
-          distribution: temurin
-      - name: Test with Gradle Wrapper
-        run: ./gradlew test
-        working-directory: ${{ env.build-directory }}
-```
