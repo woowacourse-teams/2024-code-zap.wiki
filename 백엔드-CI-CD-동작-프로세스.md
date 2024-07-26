@@ -1,6 +1,11 @@
 
 이 글에서는 우리 서비스의 CI/CD가 어떻게 동작하는지에 대해 살펴봅시다.
 
+# CI/CD 구조
+
+![image](https://github.com/user-attachments/assets/3fc35cb5-5cde-4d4e-9ed1-fd667e9d324a)
+
+
 # CI 전체 프로세스
 
 ### backend_ci.yml
