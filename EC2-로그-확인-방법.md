@@ -24,9 +24,8 @@ vim <로그 경로>
 
 ### 자주 사용하는 경로
 ```
-~/srv/code-zap/dev/spring-log/output.log
-~/srv/code-zap/dev/nginx-log/access.log
-~/srv/code-zap/dev/nginx-log/error.log
+~/srv/code-zap/spring-log/output.log
+~/srv/code-zap/nginx-log/access.log
 ```
 ### 사용 예
 ```shell
