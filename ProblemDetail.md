@@ -136,7 +136,6 @@ public class ProblemDetail {
                 return httpStatus.getReasonPhrase();
             }
         }
-만약
         return this.title;
     }
 
