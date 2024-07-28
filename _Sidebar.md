@@ -34,6 +34,7 @@
 - [[백엔드 CI CD 트러블슈팅]]
 - [[Lombok Annotation Processor 의존성을 추가한 이유]]
 - [[DTO 검증하기]]
+- [[ProblemDetail]]
 
 ### 프론트엔드
 - [[테스트 전략 및 CI 설정]]
