@@ -42,7 +42,6 @@ public class ProblemDetail {
     @Nullable
     private String detail;
 
-    // 문제가 발생한 URI
     /**
      * 문제가 발생한 URI
      */
