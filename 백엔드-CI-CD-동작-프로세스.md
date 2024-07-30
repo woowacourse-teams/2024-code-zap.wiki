@@ -17,42 +17,7 @@
 - [actions/setup-java](https://github.com/actions/setup-java)
 #### 5. 테스트 실행
 
-<br>
-
-### backend_ci.yml
-```yml
-name: Backend CI
-
-on:
-  pull_request:
-    branches:
-      - '**'
-
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    env:
-      build-directory: ./backend
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Start MySQL
-        uses: mirromutth/mysql-action@v1.1
-        with:
-          host port: 23306
-          container port: 3306
-          mysql version: lts
-          mysql database: code_zap
-          mysql root password: woowacourse
-      - name: Setup JDK 17
-        uses: actions/setup-java@v4
-        with:
-          java-version: 17
-          distribution: temurin
-      - name: Test with Gradle Wrapper
-        run: ./gradlew test
-        working-directory: ${{ env.build-directory }}
-```
+> [backend_ci.yml](https://github.com/woowacourse-teams/2024-code-zap/blob/develop/.github/workflows/backend_ci.yml)
 
 <br>
 
@@ -74,74 +39,7 @@ jobs:
 3) 배포 스크립트 실행
 4) 정상적으로 서비스가 재시작 하였는지 확인
 
-<br>
-
-### backend_cd.yml
-```yml
-name: Backend CD
-
-on:
-  push:
-    branches:
-      - develop
-      - main
-
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    env:
-      build-directory: ./backend
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup JDK 17
-        uses: actions/setup-java@v4
-        with:
-          java-version: 17
-          distribution: temurin
-
-      - name: Gradle Caching
-        uses: actions/cache@v3
-        with:
-          path: |
-            ~/.gradle/caches
-            ~/.gradle/wrapper
-          key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
-          restore-keys: |
-            ${{ runner.os }}-gradle-
-            
-      - name: Build BootJar
-        run: ./gradlew bootJar
-        working-directory: ${{ env.build-directory }}
-
-      - name: Upload Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: code-zap-jar
-          path: backend/build/libs/*.jar
-
-  deploy:
-    needs: build
-    runs-on: self-hosted
-    steps:
-      - name: Download Artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: code-zap-jar
-          path: ${{ secrets.WORK_DIRECTORY }}
-          
-      - name: Run Deploy Script
-        run: |
-          cd ${{ secrets.WORK_DIRECTORY }}
-          unzip -o code-zap-jar.zip
-          RUNNER_TRACKING_ID="" && ./deploy.sh
-          
-      - name: Verify Deploy Succeed
-        run: |
-          sleep 3
-          pgrep -f 'java -jar .*code-zap.*\.jar' || { echo "Deploy Failed"; exit 1; }
-```
+> [backend_cd.yml](https://github.com/woowacourse-teams/2024-code-zap/blob/develop/.github/workflows/backend_cd.yml)
 
 <br>
 
