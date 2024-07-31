@@ -36,8 +36,9 @@
 #### 4. deploy 작업 실행
 0) self-hosted runner 실행
 2) Artifact 다운로드 ([actions/download-artifact](https://github.com/actions/download-artifact))
-3) 배포 스크립트 실행
-4) 정상적으로 서비스가 재시작 하였는지 확인
+3) 실행 프로세스 확인
+4) 배포 스크립트 실행
+5) 실행 프로세스 확인으로 배포 검증 
 
 > [backend_cd.yml](https://github.com/woowacourse-teams/2024-code-zap/blob/develop/.github/workflows/backend_cd.yml)
 
