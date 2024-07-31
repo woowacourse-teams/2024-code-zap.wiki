@@ -54,7 +54,36 @@ docker run \
 	-d ${ZAP_MYSQL_IMAGE}
 ```
 
-## 4. 결과
+## 4. application.yml
+
+포트와 비밀번호를 환경변수로 대체합니다. 
+
+```yml
+# application.yml
+
+spring:
+  config:
+    import: classpath:application-db.yml
+```
+
+```yml
+# application-db.yml
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:${ZAP_MYSQL_HOST_PORT}/code_zap?serverTimezone=Asia/Seoul
+    username: root
+    password: ${ZAP_MYSQL_ROOT_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        format_sql: true
+        show_sql: true
+```
+
+## 5. 결과
 
 - docker desktop에 잘 실행되었는지 확인합니다. 
 
@@ -63,3 +92,8 @@ docker run \
 - IntelliJ에서 프로젝트 실행이 성공하는지 확인합니다. 
 
 <img width="1000" alt="Screenshot 2024-07-31 at 10 57 08 AM" src="https://github.com/user-attachments/assets/0624ccd2-f3f6-472b-bb05-768d3a0f74a0">
+
+## 6. 오류 해결
+- IntelliJ를 완전히 종료하고 다시 실행합니다. 
+- Docker Container가 running 상태인지 확인합니다. 
+- `source .zshrc`를 실행할 때 에러 메시지가 발생하는지 확인합니다. 
