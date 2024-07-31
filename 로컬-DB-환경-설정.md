@@ -1,15 +1,48 @@
-# 도커 실행
 
-# 환경변수 설정
+
+## 1. 환경
+
+### 요구사항
+- macOS 기준으로 작성되었습니다. 
+- 도커가 설치되어있어야 합니다. 
+
+## 2. 환경변수 설정
+
+각자 편한 위치에 `code-zap-db-local` 파일을 생성합니다. 
+
+로컬 DB 관련 환경변수를 저장할 파일입니다. 
+
+저는 ~ 위치에 생성했습니다. 
+
+```shell
+$ touch ~/code-zap-db-local
 ```
+
+내용은 다음과 같습니다. 
+
+```shell
 export ZAP_MYSQL_CONTAINER_NAME=code-zap-mysql-local
 export ZAP_MYSQL_IMAGE=mysql:8.4.2
 export ZAP_MYSQL_ROOT_PASSWORD=woowacourse
 export ZAP_MYSQL_DATABASE=code_zap
-export ZAP_MYSQL_HOST_PORT=54321
+export ZAP_MYSQL_HOST_PORT=23306
 ```
 
-# 실행 스크립트
+### .zshrc 설정
+
+`~/.zshrc` 파일에 다음의 코드를 추가하고 저장합니다. 
+
+```shell
+source ~/code-zap
+```
+
+해당 설정을 적용합니다. 
+
+```shell
+source .zshrc
+```
+
+## 3. 컨테이너 실행
 ```shell
 docker run \
 	--name ${ZAP_MYSQL_CONTAINER_NAME} \
@@ -19,3 +52,13 @@ docker run \
 	-p ${ZAP_MYSQL_HOST_PORT}:3306 \
 	-d ${ZAP_MYSQL_IMAGE}
 ```
+
+## 4. 결과
+
+- docker desktop에 잘 실행되었는지 확인합니다. 
+
+<img width="1000" alt="Screenshot 2024-07-31 at 10 54 26 AM" src="https://github.com/user-attachments/assets/0d6fd7e1-d5cf-4824-ab46-048dda872d77">
+
+- IntelliJ에서 프로젝트 실행이 성공하는지 확인합니다. 
+
+<img width="1000" alt="Screenshot 2024-07-31 at 10 57 08 AM" src="https://github.com/user-attachments/assets/0624ccd2-f3f6-472b-bb05-768d3a0f74a0">
