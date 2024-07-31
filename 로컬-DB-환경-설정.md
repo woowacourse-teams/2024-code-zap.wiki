@@ -5,7 +5,7 @@ MySQL 버전 변경(lts → 8.4.2)을 포합합니다.
 ### 요구사항
 - macOS 기준으로 작성되었습니다. 
 - 도커가 설치되어있어야 합니다. 
-- Docker Desktop → Containers 에서 code-zap-db를 찾아 삭제합니다.
+- 기존에 사용중이던 DB가 있다면 Docker Desktop → Containers 에서 찾아 삭제합니다.
 
 ## 2. 환경변수 설정
 
