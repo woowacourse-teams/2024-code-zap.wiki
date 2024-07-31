@@ -1,6 +1,6 @@
 ## 1. 개요
 
-- `application-local.yml`에 있던 MySQL 관련 변수를 Github Secrets로 분리하면서, 로컬 DB 설정 방식도 변경되어야 합니다. 
+- `application-local.yml`에 있던 MySQL 관련 변수를 Github Secrets로 분리했기 때문에, 로컬 DB 설정 방식도 변경합니다. 
 - MySQL 버전 변경(lts → 8.4.2)을 포함합니다. 
 
 ### 요구사항
