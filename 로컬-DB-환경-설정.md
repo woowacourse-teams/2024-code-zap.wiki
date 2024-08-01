@@ -35,13 +35,13 @@ export ZAP_MYSQL_HOST_PORT=23306
 `~/.zshrc` 파일에 다음의 코드를 추가하고 저장합니다. 
 
 ```shell
-source ~/code-zap
+source ~/code-zap-db-local
 ```
 
 해당 설정을 적용합니다. 
 
 ```shell
-source .zshrc
+source ~/.zshrc
 ```
 
 ## 3. 컨테이너 실행
