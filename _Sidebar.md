@@ -38,6 +38,7 @@
 - [[Lombok Annotation Processor 의존성을 추가한 이유]]
 - [[DTO 검증하기]]
 - [[ProblemDetail]]
+- [[Fork된 레포지토리 PR에서 CI Secrets 접근 문제 해결]]
 
 ### 프론트엔드
 - [[테스트 전략 및 CI 설정]]
