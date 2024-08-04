@@ -97,4 +97,4 @@ spring:
 ## 6. 오류 해결
 - IntelliJ를 완전히 종료하고 다시 실행합니다. 
 - Docker Container가 running 상태인지 확인합니다. 
-- `source .zshrc`를 실행할 때 에러 메시지가 발생하는지 확인합니다. 
+- `source ~/.zshrc`를 실행할 때 에러 메시지가 발생하는지 확인합니다. 
