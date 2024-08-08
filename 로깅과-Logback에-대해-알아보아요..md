@@ -85,5 +85,3 @@ Logback은 Logger, Appender 그리고 Layout의 세 가지 주요 클래스를 �
 + Appender: 로그 이벤트의 출력 대상을 정의 ➡️ "어디에" 저장 또는 출력할 것인지
 + Layout: 로그 메시지의 형식을 지정 ➡️ 로그가 "어떻게 생겼는지"
 
-
-### 
