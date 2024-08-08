@@ -40,6 +40,7 @@
 - [[ProblemDetail]]
 - [[Fork된 레포지토리 PR에서 CI Secrets 접근 문제 해결]]
 - [[AWS CloudWatch 모니터링]]
+- [[스프링 매트릭 모니터링 구축 방법]]
 
 ### 프론트엔드
 - [[테스트 전략 및 CI 설정]]
