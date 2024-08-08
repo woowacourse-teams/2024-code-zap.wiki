@@ -20,27 +20,61 @@
 따라서 효과적인 시스템 파악 및 디버깅을 위해 자세한 로깅이 필요합니다.
 
 ---
+# 로깅 프레임워크
+
+로깅 프레임워크는 애플리케이션에서 발생하는 로그를 생성해주는 도구입니다.
+
+로깅 프레임워크를 통해 우리는 **로그 기록(생성), 로그 레벨 관리, 로그 형식 및 출력 대상 지정** 할 수 있습니다.
+
+## 그전에, SLF4J (Simple Logging Facade for Java)
+
+SLF4J에 대해 알아봅시다.
+SLF4J는 자바에서 다양한 로깅 프레임워크에 대한 Facade, 즉 **추상화 계층을 제공하는 인터페이스**입니다.
+
+> 이게 뭔말이야? 
+> 저는 "JPA가 자바 ORM에 대한 명세(인터페이스)인 것처럼 SLF4J도 자바 logging system에 대한 인터페이스다" 라고 이해했습니다.
+
+Spring Boot Starter 라이브러리를 사용하면 기본으로 ‘ spring-boot-starter-logging ‘가 포함되고 여기에 SLF4J도 포함되어 있습니다.
+
+따라서 우리는 SLF4J의 구현체인 로그 프레임워크 중 하나를 선택하여 사용하면 됩니다.
+
+---
+
 # Logback 
 
-Logback은 우리가 로그를 효과적으로 관리하기 위해 사용할 수 있는 로깅 프레임워크 중 하나입니다.
-우리 서비스에서도 Logback 을 사용해서 로깅을 했습니다.
+Logback은 우리가 로그를 효과적으로 관리하기 위해 사용할 수 있는 로깅 프레임워크 중 하나입니다. 예상하셨듯 SLF4J의 구현체입니다.
+우리 서비스에서는 Logback 을 사용해서 로깅을 했습니다.
 
-우리는 로깅 프레임워크를 사용하여 
+Logback을 사용한 이유는 SLF4J과 함께 Spring Booter Start가 기본적으로 Logback을 포함하고 있기 때문입니다. [고려한 로깅 프레임워크](https://github.com/woowacourse-teams/2024-code-zap/discussions/200#discussioncomment-10197516)
 
 ## 사용법
 
 Logback은 xml 또는 yml 파일로 작성할 수 있습니다.
 
-> 저는 xml이 더 자세히 커스텀하고 관리하기에 좋아서 xml을 사용했습니다.
+> xml이 더 자세히 커스텀하고 관리하기에 좋아서 xml을 사용했습니다.
 
-먼저 logback-spring.xml
+먼저 logback-spring.xml을 통해 로그백을 
 
 Logback은 Logger, Appender 그리고 Layout의 세 가지 주요 클래스를 기반으로 구축됩니다. 
 
 ### 구성
-Logger
-### Appender
-### Layout
+```
+# 예시 
+<configuration>
+  <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+    <encoder>
+      <pattern>%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+    </encoder>
+  </appender>
+  
+  <root level="INFO">
+    <appender-ref ref="CONSOLE" />
+  </root>
+</configuration>
+```
++ Logger: 로깅 작업의 중심이 되는 클래스
++ Appender: 로그 이벤트의 출력 대상을 정의
++ Layout: 로그 메시지의 형식을 지정
 
 이 세 가지 유형의 구성 요소는 함께 작동하여 개발자가 메시지 유형과 수준에 따라 메시지를 기록하고 런타임에 이러한 메시지의 형식과 보고 위치를 제어할 수 있도록 합니다.
 
@@ -48,6 +82,10 @@ Logback은 TRACE, DEBUG, INFO, WARN 그리고 ERROR의 5단계 로깅 레벨을 
 
 
 ---
+
+# Q&A
++ System.out.println 으로 콘솔에 출력하면 되는 거 아니야?
+
 ## 운영 환경별 로깅 레벨 수준이 달라야 하는 이유
 
 ### 예를 들어, dev 환경 또는 production 환경에서 모든 수준의 로그가 콘솔에 출력된다면 어떤 일이 발생할까요?
