@@ -14,10 +14,6 @@ Amazon CloudWatch는 애플리케이션을 모니터링하고, 성능 변화에 
 
 #### 가격
 
-![Pasted image 20240730235503](https://github.com/user-attachments/assets/488e2b18-f7f8-42f3-a228-67125602c7db)
-
-> 10.5 USD = 14,540.61 원
-
 ![Pasted image 20240731001011](https://github.com/user-attachments/assets/ea1d2f13-d79e-4106-b9b1-f00f45d3c312)
 
 > 12.53 USD = 17,353.05 원
