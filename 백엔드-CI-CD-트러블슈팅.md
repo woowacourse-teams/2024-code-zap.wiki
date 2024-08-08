@@ -49,10 +49,10 @@ MySQL 설정 추가 및 `local-application.yml` 파일 설정 추가
 - name: Start MySQL
   uses: samin/mysql-action@v1
   with:
-    host port: 23306
-    mysql database: code_zap
-    mysql user: root
-    mysql password: woowacourse
+    host port: ***
+    mysql database: ***
+    mysql user: ***
+    mysql password: ***
 ```
 
 #### `local-application.yml` 파일 설정 추가
