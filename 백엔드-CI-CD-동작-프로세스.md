@@ -31,17 +31,17 @@
 #### 2. `./github/workflows/backend_cd` 위크플로가 동작
 - 모든 job이 self-hosted runner에서 실행
 
-#### 3. find-branch 작업 실행
-1) 브랜치명을 통해 개발 환경 알아내 환경 변수에 추가
 
 #### 4. build 작업 실행
-1) gradle 캐싱 ([gradle/actions/setup-gradle@v3](https://github.com/gradle/gradle-build-action))
-2) `bootJar`로 jar 파일 생성
+1) 브랜치명을 통해 개발 환경 알아내기
+2) gradle 캐싱 ([gradle/actions/setup-gradle@v3](https://github.com/gradle/gradle-build-action))
+3) `bootJar`로 jar 파일 생성 후 파일 이동
 
 #### 5. deploy 작업 실행
-1) 실행 프로세스 확인
-2) 배포 스크립트 실행
-3) 실행 프로세스 확인으로 배포 검증 
+1) 브랜치명을 통해 개발 환경 알아내기
+2) 실행 프로세스 확인
+3) 배포 스크립트 실행
+4) 실행 프로세스 확인으로 배포 검증 
 
 <br>
 
