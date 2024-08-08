@@ -35,6 +35,8 @@ Amazon CloudWatch는 애플리케이션을 모니터링하고, 성능 변화에 
 문제 없다고 생각
 기본적으로 제공해주는 EC2 지표가 잘 되어있다
 
+<br>
+
 ### 확인하는 지표
 
 ### CPUUtilization
