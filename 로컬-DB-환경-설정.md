@@ -23,11 +23,11 @@ $ touch ~/code-zap-db-local
 내용은 다음과 같습니다. 
 
 ```shell
-export ZAP_MYSQL_CONTAINER_NAME=code-zap-mysql-local
+export ZAP_MYSQL_CONTAINER_NAME=***
 export ZAP_MYSQL_IMAGE=mysql:8.4.2
-export ZAP_MYSQL_ROOT_PASSWORD=woowacourse
-export ZAP_MYSQL_DATABASE=code_zap
-export ZAP_MYSQL_HOST_PORT=23306
+export ZAP_MYSQL_ROOT_PASSWORD=***
+export ZAP_MYSQL_DATABASE=***
+export ZAP_MYSQL_HOST_PORT=***
 ```
 
 ### .zshrc 설정
