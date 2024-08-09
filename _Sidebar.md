@@ -51,6 +51,7 @@
 - [[테스트 전략 및 CI 설정]]
 - [[CI CD 구조]]
 - [[배포 전, 로컬에서 로그인 기능 포함 테스트해보는 법]]
+- [[stylelint 적용기]]
 - [[ [TS] Webpack config]]
 - [[ [TS] Webpack 환경에서 MSW v2 이슈]]
 
