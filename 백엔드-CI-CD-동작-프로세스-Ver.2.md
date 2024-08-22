@@ -7,7 +7,7 @@
 
 # CI 전체 프로세스
 
-> [backend_ci.yml](https://github.com/woowacourse-teams/2024-code-zap/blob/dev/be/.github/workflows/backend_cd.yml)
+> [backend_ci.yml](https://github.com/woowacourse-teams/2024-code-zap/blob/dev/be/.github/workflows/backend_ci.yml)
 
 #### 1. 모든 브랜치로 pull_request 등록
 #### 2. `./github/workflows/backend_ci` CI 워크플로가 동작 
@@ -23,7 +23,7 @@
 
 # CD 전체 프로세스
 
-> [backend_cd.yml](https://github.com/woowacourse-teams/2024-code-zap/blob/develop/.github/workflows/backend_cd.yml)
+> [backend_cd.yml](https://github.com/woowacourse-teams/2024-code-zap/blob/dev/be/.github/workflows/backend_cd.yml)
 
 #### 1. `develop` 또는 `main` 브랜치로 push
 
