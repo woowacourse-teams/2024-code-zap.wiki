@@ -39,15 +39,20 @@ volumes:
 
 ## 2. 백업 파일 적용
 
-1. `/home/zap/data` 디렉토리를 삭제합니다. 
+1. 실행중인 MySQL 컨테이너를 종료합니다. 
+```shell
+$ docker compose down code-zap
+```
+
+2. `/home/zap/data` 디렉토리를 삭제합니다. 
 
 ```shell
 $ sudo rm -rf /home/zap/data
 ```
 
-2. 백업 파일을 `/home/zap/initdb.d`에 위치시킵니다. 
+3. 백업 파일을 `/home/zap/initdb.d`에 위치시킵니다. 
 
-3. Docker Compose를 사용해 도커 컨테이너를 실행합니다. 
+4. Docker Compose를 사용해 도커 컨테이너를 실행합니다. 
 
 ```shell
 $ cd ~/zap
