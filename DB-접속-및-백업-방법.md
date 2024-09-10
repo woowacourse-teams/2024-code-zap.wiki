@@ -61,7 +61,7 @@ $ docker compose up -d
 
 ### 🚨 중요
 - 도커가 MySQL 컨테이너를 실행할 때, `/docker-entrypoint-initdb.d` 경로에 위치한 `.sql` 파일을 알파벳순으로 실행합니다. 
-- 단, 컨테이너에 데이터베이스가 이미 존재한다면 compose의 환경변수(environment)와 `initdb` 경로의 파일들은 무시됩니다. 
+- 단, 컨테이너에 데이터베이스가 이미 존재한다면 즉 `/var/lib/mysql` 경로에 데이터가 존재한다면 compose의 환경변수(environment)와 `initdb` 경로의 파일들은 무시됩니다. 
 
 ## 🚨 주의점
 
