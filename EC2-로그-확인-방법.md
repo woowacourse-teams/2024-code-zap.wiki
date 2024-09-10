@@ -29,5 +29,5 @@ vim <로그 경로>
 ```
 ### 사용 예
 ```shell
-~ $ tail -f ~/srv/code-zap/dev/spring-log/output.log &
+$ tail -f ~/srv/code-zap/dev/spring-log/output.log &
 ```
