@@ -14,6 +14,8 @@
 
 ## 4. ~/.ssh/config 파일에서 작업
 
+- 윈도우의 경우 `C:\Users\<사용자명>\.ssh` 입니다. 
+
 <img width="609" alt="Screenshot 2024-09-05 at 3 23 50 PM" src="https://github.com/user-attachments/assets/959ce6a0-9891-4fd5-b85a-8af017a2bc76">
 
 ## 5. config 작성
