@@ -42,7 +42,7 @@ $ nginx -t    # nginx.conf 파일이 nginx 문법에 맞는지 확인
 $ nginx -s reload    # nginx.conf 적용
 ```
 
-- `nginx -s reload` 명령어를 사용하면 nginx 컨테이너를 재시작할 필요 없이 변경딘 설정을 적용할 수 있습니다. 
+- `nginx -s reload` 명령어를 사용하면 nginx 컨테이너를 재시작할 필요 없이 변경된 설정을 적용할 수 있습니다. 
 
 ### 터미널
 
