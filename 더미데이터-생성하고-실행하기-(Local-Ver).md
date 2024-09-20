@@ -48,4 +48,6 @@ ex) vim dummy.py
 
 성공!
 
+특정 테이블의 데이터 수를 늘리고 싶다면 스크립트에 어떤 부분을 수정해야 하는지 작성해놓았으니 참고해주세요~
+
 <img width="1243" alt="스크린샷 2024-09-20 오후 11 13 13" src="https://github.com/user-attachments/assets/20543e68-c12f-4efc-a5ca-6cf78c3cc09e">
