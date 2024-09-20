@@ -14,10 +14,11 @@ pymysql ->
 `pip install sqlalchemy faker pymysql`
 
 #### 2-1. 가상 환경 생성 및 활성화 (2번 불가 시)
-`python3 -m venv myenv`
-`source myenv/bin/activate`
-
-## Python과 Faker 라이브러리 사용하여 더미데이터 생성하기
+```
+python3 -m venv myenv
+source myenv/bin/activate
+```
+## Python과 Faker 라이브러리 사용하여 더미데이터 생성 & 넣기
 
 #### 1. 스크립트 저장
 
@@ -33,6 +34,13 @@ ex) vim dummy.py
 
 #### 2-1. 스키마 파일 설정
 
-로컬 Mysql 도커는 
+로컬 Mysql 도커는 스프링에서 create-drop으로 되어있어 스키마가 아예 없을 겁니다.
+스프링을 실행하거나 MySQL에 직접 스키마 DDL을 날려서 테이블을 생성해주세요.
 
-# 더미데이터 넣기 
+#### 3. 스크립트 실행
+
+`python3 dummy.py`
+
+성공!
+
+<img width="1243" alt="스크린샷 2024-09-20 오후 11 13 13" src="https://github.com/user-attachments/assets/20543e68-c12f-4efc-a5ca-6cf78c3cc09e">
