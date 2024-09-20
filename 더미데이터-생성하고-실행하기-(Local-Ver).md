@@ -6,9 +6,10 @@
 `brew install python`
 
 #### 2. 필요한 패키지 설치 
-> sqlalchemy -> SQL 쿼리를 Python 코드로 작성 가능
-데이터베이스 테이블을 Python 클래스로 매핑
+> sqlalchemy -> SQL 쿼리를 Python 코드로 작성 가능(데이터베이스 테이블을 Python 클래스로 매핑해줌)
+>
 > faker -> 더미데이터 생성 라이브러리
+>
 > pymysql -> Python용 MySQL 클라이언트 라이브러리(MySQL 데이터베이스에 연결해서 SQL 쿼리를 실행해줌)
 
 `pip install sqlalchemy faker pymysql`
