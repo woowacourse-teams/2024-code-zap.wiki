@@ -14,11 +14,15 @@
 
 `pip install sqlalchemy faker pymysql`
 
-#### 2-1. 가상 환경 생성 및 활성화 (2번 불가 시)
+#### 2-1. 가상 환경 생성 및 활성화 (2번 실패 시)
+
 ```
 python3 -m venv myenv
 source myenv/bin/activate
 ```
+
+저는 2번 실행이 자꾸 안되어서 이 커맨드를 입력하고 다시 2번 실행하니 성공했습니다. 참고해서 진행해주세요~!
+
 ## Python과 Faker 라이브러리 사용하여 더미데이터 생성 & 넣기
 
 #### 1. 스크립트 저장
