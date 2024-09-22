@@ -31,16 +31,16 @@ Host bastion
     HostName ${remote_ip}
     User ubuntu
     Port 22
-    IdentityFile ${pemkey_path}
+    IdentityFile ${pemkey_path}  // 해당 인스턴스의 pem키는 토미가 제공해준 pem키를 사용합니다. 코드잽 pem키 아닙니다!!
 
-Host zap-prod
+Host zap-prod-a
     HostName ${remote_ip}
     User ubuntu
     IdentityFile ${pemkey_path}
     Port 22
     ProxyJump bastion
 
-Host zap-prod-db
+Host zap-prod-db-b
     HostName ${remote_ip}
     User ubuntu
     Port 22
