@@ -40,7 +40,14 @@ Host zap-prod-a
     Port 22
     ProxyJump bastion
 
-Host zap-prod-db-b
+Host zap-prod-b
+    HostName ${remote_ip}
+    User ubuntu
+    IdentityFile ${pemkey_path}
+    Port 22
+    ProxyJump bastion
+
+Host zap-prod-db
     HostName ${remote_ip}
     User ubuntu
     Port 22
