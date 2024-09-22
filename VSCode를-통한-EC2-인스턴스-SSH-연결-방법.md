@@ -27,37 +27,45 @@
 `remote-ip`, `pemkey_path`에 적절한 값을 입력합니다. 
 
 ```
+Host bastion
+    HostName ${remote_ip}
+    User ubuntu
+    Port 22
+    IdentityFile ${pemkey_path}
+
 Host zap-prod
-  HostName ${remote_ip}
-  User ubuntu
-  Port 22
-  IdentityFile ${pemkey_path}
+    HostName ${remote_ip}
+    User ubuntu
+    IdentityFile ${pemkey_path}
+    Port 22
+    ProxyJump bastion
 
 Host zap-prod-db
-  HostName ${remote_ip}
-  User ubuntu
-  Port 22
-  IdentityFile ${pemkey_path}
-  ProxyJump zap-prod
+    HostName ${remote_ip}
+    User ubuntu
+    Port 22
+    IdentityFile ${pemkey_path}
+    ProxyJump bastion
 
 Host zap-dev
-  HostName ${remote_ip}
-  User ubuntu
-  Port 22
-  IdentityFile ${pemkey_path}
+    HostName ${remote_ip}
+    User ubuntu
+    IdentityFile ${pemkey_path}
+    Port 22
+    ProxyJump bastion
 
 Host zap-dev-db
-  HostName ${remote_ip}
-  User ubuntu
-  Port 22
-  IdentityFile ${pemkey_path}
-  ProxyJump zap-dev
+    HostName ${remote_ip}
+    User ubuntu
+    IdentityFile ${pemkey_path}
+    Port 22
+    ProxyJump bastion
 
 Host zap-monitor
-  HostName ${remote_ip}
-  User ubuntu
-  Port 22
-  IdentityFile ${pemkey_path}
+    HostName ${remote_ip}
+    User ubuntu
+    Port 22
+    IdentityFile ${pemkey_path}
 ```
 
 ## 6. Remote Explorer
