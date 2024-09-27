@@ -32,19 +32,19 @@ Host bastion
     HostName ${remote_ip}
     User ubuntu
     Port 22
-    IdentityFile ${pemkey_path}  // 해당 인스턴스의 pem키는 토미가 제공해준 pem키를 사용합니다. 코드잽 pem키 아닙니다!!
+    IdentityFile ${6th-project}  // 해당 인스턴스의 pem키는 토미가 제공해준 pem키를 사용합니다. 코드잽 pem키 아닙니다!!
 
 Host zap-prod-a
     HostName ${remote_ip}
     User ubuntu
-    IdentityFile ${pemkey_path}
+    IdentityFile ${code-zap}
     Port 22
     ProxyJump bastion
 
 Host zap-prod-b
     HostName ${remote_ip}
     User ubuntu
-    IdentityFile ${pemkey_path}
+    IdentityFile ${code-zap}
     Port 22
     ProxyJump bastion
 
@@ -52,20 +52,20 @@ Host zap-prod-db
     HostName ${remote_ip}
     User ubuntu
     Port 22
-    IdentityFile ${pemkey_path}
+    IdentityFile ${code-zap}
     ProxyJump bastion
 
 Host zap-dev
     HostName ${remote_ip}
     User ubuntu
-    IdentityFile ${pemkey_path}
+    IdentityFile ${code-zap}
     Port 22
     ProxyJump bastion
 
 Host zap-dev-db
     HostName ${remote_ip}
     User ubuntu
-    IdentityFile ${pemkey_path}
+    IdentityFile ${code-zap}
     Port 22
     ProxyJump bastion
 
@@ -73,7 +73,7 @@ Host zap-monitor
     HostName ${remote_ip}
     User ubuntu
     Port 22
-    IdentityFile ${pemkey_path}
+    IdentityFile ${code-zap}
 ```
 
 ## 6. Remote Explorer
