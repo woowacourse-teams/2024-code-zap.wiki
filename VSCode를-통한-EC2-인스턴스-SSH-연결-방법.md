@@ -26,6 +26,7 @@
 
 `remote-ip`, `pemkey_path`에 적절한 값을 입력합니다. 
 
+aws 접속 -> bastion public ip -> 나머지는 private ip
 ```
 Host bastion
     HostName ${remote_ip}
