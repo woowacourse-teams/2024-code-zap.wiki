@@ -60,7 +60,7 @@ mkdir actions-runner && cd actions-runner
 ```
 curl -o actions-runner-linux-arm64-2.317.0.tar.gz -L https://github.com/actions/runner/releases/download/v2.317.0/actions-runner-linux-arm64-2.317.0.tar.gz
 ```
-- 다운로드 받은 압축파일 압축해제
+- 다운로드 받은 압축 파일 압축 해제
 ```
 tar xzf ./actions-runner-linux-arm64-2.317.0.tar.gz
 ```
