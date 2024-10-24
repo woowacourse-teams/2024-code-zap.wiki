@@ -29,7 +29,9 @@ Public 저장소에서 이슈 발행 및 작업 (원래 하던거)
 
 ### Secret을 변경하는 경우
 
-Production과 Develop 환경 모두 동일한 yml 파일로 실행됩니다. 환경에 따라 값만 달라지게 구성되었습니다.
+Production과 Develop 환경 모두 동일한 yml 파일로 실행됩니다. 
+
+환경에 따라 값만 달라지게 구성되었습니다.
 
 - Private 저장소의 develop 또는 production, global 브랜치에서 secret 파일 수정 및 Push
   - global: 운영, 개발환경 모두에서 사용되는 동일한 yml 파일
