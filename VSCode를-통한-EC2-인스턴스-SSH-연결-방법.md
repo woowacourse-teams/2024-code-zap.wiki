@@ -48,13 +48,6 @@ Host zap-prod-b
     Port 22
     ProxyJump bastion
 
-Host zap-prod-db
-    HostName ${remote_ip}
-    User ubuntu
-    Port 22
-    IdentityFile ${code-zap}
-    ProxyJump bastion
-
 Host zap-dev
     HostName ${remote_ip}
     User ubuntu
