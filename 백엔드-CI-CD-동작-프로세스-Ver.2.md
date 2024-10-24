@@ -1,10 +1,6 @@
 
 이 글에서는 우리 서비스의 바뀐 CI/CD가 어떻게 동작하는지에 대해 살펴봅시다.
 
-# CI/CD 구조
-
-(추가할 예정입니다.)
-
 # CI 전체 프로세스
 
 > [backend_ci.yml](https://github.com/woowacourse-teams/2024-code-zap/blob/dev/be/.github/workflows/backend_ci.yml)
