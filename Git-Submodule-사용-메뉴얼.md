@@ -13,7 +13,6 @@ git submodule init
 
 git submodule update --remote
 # 위 명령어를 입력 후 인텔리제이를 재실행해주세요.
-
 ```
 
 ## 서브모듈 업데이트 및 변경내역 반영
