@@ -1,5 +1,8 @@
+# ERD
+
 ![code-zap-6](https://github.com/user-attachments/assets/04b2e448-a055-4478-9fa5-585cd03cdc19)
 
+# SQL
 ```sql
 create table category
 (
@@ -155,6 +158,10 @@ alter table thumbnail
             references template (id)
 
 ```
+
+# DBML
+
+https://dbdiagram.io/d/code-zap-6-668f39759939893dae9cef63
 
 ```dbml
 Table category {
