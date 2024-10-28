@@ -196,11 +196,6 @@ public record CreateSnippetRequest(
 }
 ```
 
-## (4. Spring bean validation 의 원리) 
--> 기회가 된다면 DispatcherServlet 을 다뤄볼까 고민중...
-
----
-
 ### 참고 자료
 - https://medium.com/@saiteja-erwa/spring-boot-dto-validation-using-groups-and-payload-attributes-e2c139f5b1ef
 - https://stackoverflow.com/questions/64493818/what-is-the-use-of-groups-and-payload-in-custom-annotation-in-java
