@@ -15,7 +15,7 @@
 
 ## Template Creation
 
-> Related Wiki: [[Query Performance Improvement - Template Creation]]
+> Related Wiki: [[Query Performance Improvement - Create Template]]
 
 ### Before Improvement
 
