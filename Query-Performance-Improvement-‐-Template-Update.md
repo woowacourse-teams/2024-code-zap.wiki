@@ -1,411 +1,102 @@
-# **Data Specification**
+### Step-by-Step Improvement of Query Average Speed 
+<img width="492" alt="스크린샷 2024-10-29 11 46 32" src="https://github.com/user-attachments/assets/ee7d43fb-9996-4cab-bf24-2bd96a25e587">
 
-- Members: 10 entries  
-- Categories: 100 entries (10 entries per member)  
-- Tags: 2000 entries (200 entries per member)  
-- Templates: 100,000 entries (10,000 entries per member)  
-- Source Code: 100,000 to 500,000 entries (1 to 5 randomly generated per template)
 
-# **Testing Conditions**
 
-- Executed 100 times with 10 threads  
-- Total of 1000 requests executed  
+**Final Improvement: 26s -> 16s**
 
-# **Template Modification Conditions**
+# Queries Executed in the Search API
 
-- Tags used: 10  
-- Source Code: 5 -> 5 (1 code for modification / 2 codes for creation / 2 codes for deletion)  
-<br>
+When a search API request is made, the following four query methods are executed:
 
-## **Before Improvement**
-
-### Speed Measurement
-
-Total request count: 1000  
-Total elapsed time: 75215ms  
-Average elapsed time: 75ms  
-
-### Query Analysis
-
-#### 1. Retrieve Category of Template
-
-- **Repository**: `CategoryJpaRepository`  
-- **Method**: `fetchById`  
-
-```sql
-select  
-    c1_0.id,  
-    c1_0.created_at,  
-    c1_0.is_default,  
-    c1_0.member_id,  
-    m1_0.id,  
-    m1_0.created_at,  
-    m1_0.modified_at,  
-    m1_0.name,  
-    m1_0.password,  
-    m1_0.salt,  
-    c1_0.modified_at,  
-    c1_0.name  
-from  
-    category c1_0  
-        join  
-    member m1_0  
-    on m1_0.id=c1_0.member_id  
-where  
-    c1_0.id=?
-```
-
-- **Call Count**: 1
-
-#### 2. Retrieve Template to be Modified
-
-- **Repository**: `TemplateJpaRepository`  
-- **Method**: `fetchById`  
-
-```sql
-select  
-    t1_0.id,  
-    t1_0.category_id,  
-    t1_0.created_at,  
-    t1_0.description,  
-    (select  
-         count(*)  
-     from  
-         likes  
-     where  
-         likes.template_id = t1_0.id),  
-    t1_0.member_id,  
-    t1_0.modified_at,  
-    t1_0.title  
-from  
-    template t1_0  
-where  
-    t1_0.id=?
-```
-
-- **Call Count**: 1
-
-#### 3. Remove Existing Connected Tags
-
-- **Repository**: `TemplateTagRepository`  
-- **Method**: `deleteAllByTemplateId`  
-
-```sql  
-select  
-    tt1_0.tag_id,  
-    tt1_0.template_id,  
-    tt1_0.created_at,  
-    tt1_0.modified_at  
-from  
-    template_tag tt1_0  
-where  
-    tt1_0.template_id=?
-```
-- **Call Count**: 1
-
-```sql  
-select  
-    t1_0.id,  
-    t1_0.created_at,  
-    t1_0.modified_at,  
-    t1_0.name  
-from  
-    tag t1_0  
-where  
-    t1_0.id=?
-```
-- **Call Count**: (Number of tags stored in the template)
-
-#### 4. Retrieve Names of Stored Tags from Usable Tags
-
-- **Repository**: `TagJpaRepository`  
-- **Method**: `findNameByNamesIn`  
-
-```sql    
-select  
-    t1_0.name  
-from  
-    tag t1_0  
-where  
-    t1_0.name in (?, ?, ?, ?, ?)
-```
-- **Call Count**: 1
-
-#### 5. Retrieve Existing Tags
-
-- **Repository**: `TagRepository`  
-- **Method**: `fetchByName`  
-
-```sql
-select  
-    t1_0.id,  
-    t1_0.created_at,  
-    t1_0.modified_at,  
-    t1_0.name  
-from  
-    tag t1_0  
-where  
-    t1_0.name=?  
-```
-
-- **Call Count**: (Number of existing tags among all tags)
-
-#### 6. Update Template Content
-
-- Domain update query is sent late
-
-```sql    
-update  
-    template  
-set  
-    category_id=?,  
-    description=?,  
-    member_id=?,  
-    modified_at=?,  
-    title=?  
-where  
-    id=?
-```
-- **Call Count**: 1
-
-#### 7. (3. Tag Removal) Deletion Query Sent Late
-
-```sql      
-delete  
-from  
-    template_tag  
-where  
-    tag_id=?  
-  and template_id=?
-```
-- **Call Count**: (Number of tags stored in the template)
-
-#### 8. Store Existing Tags in Template
-
-```sql        
-select  
-    tt1_0.tag_id,  
-    tt1_0.template_id,  
-    tt1_0.created_at,  
-    tt1_0.modified_at,  
-    t1_0.id,  
-    t1_0.created_at,  
-    t1_0.modified_at,  
-    t1_0.name,  
-    t2_0.id,  
-    t2_0.category_id,  
-    t2_0.created_at,  
-    t2_0.description,  
-    (select  
-         count(*)  
-     from  
-         likes  
-     where  
-         likes.template_id = t2_0.id),  
-    t2_0.member_id,  
-    t2_0.modified_at,  
-    t2_0.title  
-from  
-    template_tag tt1_0  
-        join  
-    tag t1_0  
-    on t1_0.id=tt1_0.tag_id  
-        join  
-    template t2_0  
-    on t2_0.id=tt1_0.template_id  
-where  
-    (  
-     tt1_0.tag_id, tt1_0.template_id  
-        ) in ((?, ?))
-```
-- **Call Count**: (Number of tags stored in the template)
-
-#### 9. Retrieve Thumbnail
-
-```sql        
-select  
-    t1_0.id,  
-    t1_0.created_at,  
-    t1_0.modified_at,  
-    t1_0.source_code_id,  
-    t1_0.template_id  
-from  
-    thumbnail t1_0  
-where  
-    t1_0.template_id=?
-```
-
-```sql
-select  
-    sc1_0.id,  
-    sc1_0.content,  
-    sc1_0.created_at,  
-    sc1_0.filename,  
-    sc1_0.modified_at,  
-    sc1_0.ordinal,  
-    sc1_0.template_id  
-from  
-    source_code sc1_0  
-where  
-    sc1_0.id=?
-```
-- **Call Count**: 1
-
- 
-#### 10. Retrieve Source Code to be Modified
-
-```sql     
-select  
-    sc1_0.id,  
-    sc1_0.content,  
-    sc1_0.created_at,  
-    sc1_0.filename,  
-    sc1_0.modified_at,  
-    sc1_0.ordinal,  
-    sc1_0.template_id  
-from  
-    source_code sc1_0  
-where  
-    sc1_0.id=?
-```
-
-- **Call Count**: 1
-
-#### 11. Store Tags in Template
-
-```sql          
-insert  
-into  
-    template_tag  
-(created_at, modified_at, tag_id, template_id)  
-values  
-    (?, ?, ?, ?)
-```
-
-- **Call Count**: (Number of tags used)
-
-
-#### 12. Store Source Code
-
-```sql  
-insert   
-into  
-    source_code  
-(content, created_at, filename, modified_at, ordinal, template_id)  
-values  
-    (?, ?, ?, ?, ?, ?)
-```
-
-- **Call Count**: (Number of new source codes)
-
-
-#### 13. Delete Source Code
-```sql     
-select  
-    sc1_0.id,  
-    sc1_0.content,  
-    sc1_0.created_at,  
-    sc1_0.filename,  
-    sc1_0.modified_at,  
-    sc1_0.ordinal,  
-    sc1_0.template_id  
-from  
-    source_code sc1_0  
-where  
-    sc1_0.id=?
-```
-
-- **Call Count**: (Number of source codes to be deleted)
-
-#### 14. Update Source Code
-```sql     
-update  
-    source_code  
-set  
-    content=?,  
-    filename=?,  
-    modified_at=?,  
-    ordinal=?,  
-    template_id=?  
-where  
-    id=?
-```
-
-- **Call Count**: (Number of source codes to be updated)
-
-#### 15. Delete Source Code (Query sent later)
-
-```sql     
-delete  
-from  
-    source_code  
-where  
-    id=?
-```
-
-- **Call Count**: (Number of source codes to be deleted)
-
-#### 16. Count Source Codes
-
-```sql     
-select  
-    count(sc1_0.id)  
-from  
-    source_code sc1_0  
-where  
-    sc1_0.template_id=?
-```
-
-- **Call Count**: 1
-
-<br>
-
-## **Actions Needed for Improvement**
-
-<br>
-
-### Index Improvement
-#### Tag Table 
-
-- Index Proposal: 
-	- `name` 
-		- **Reason**: Tags used in templates are queried by their names.
-		- Additional Requirement: Yes, `CREATE INDEX idx_tag_name ON tag(name);`
-
-### Query Optimization
-
-#### Improving `Template
-
-JpaRepository`
-
-1. **Fetching Tags of a Template**: Fetch tags of a template on the template's fetch method.
-
-   - **Call Count Reduction**: 1 (increased query complexity)
+- **TemplateJpaRepository.findAll()**
+  - Fetches "templates" along with the "categories," resulting in an N + 1 problem.
   
-2. **Optimizing Get Method**: Return existing tag IDs with names when fetching names for existing tags in the usable tags retrieval.
-
-   - **Call Count Reduction**: `number of tags to be added in the template` + `number of tags already existing`
-
-3. **Template ID**: When calling `fetchById`, also fetch category information along with member IDs.
-
-4. **Reduce Redundant Queries**: Execute batch delete operations for tags and source codes rather than executing them individually.
-
-5. **Implementation**: Implement caching for tags to reduce repetitive DB queries.
-
-#### Store Existing Tags in Templates
-
-1. After fetching tags by name, utilize a collection to avoid redundant calls.
-2. Create batch inserts for the template_tag entity.
-3. Optimize the fetch of tags within the `store` method.
-
-### Aggregation and Batch Operations
-
-1. **Batch Inserts for Source Codes**: When saving multiple source codes, do batch inserts to minimize the number of calls made to the database.
+- **TemplateTagJpaRepository.findAllByTemplate()**
+  - Fetches tags for each template individually.
+  - Fetches "template tags" while querying "tags," resulting in an N + 1 problem.
   
-2. **Utilizing Transactional Operations**: Ensure that the operations are done within a transaction to maintain atomicity.
+- **ThumbnailJpaRepository.fetchByTemplate()**
+  - Fetches thumbnails for each template individually.
+  - Fetches "thumbnails" while querying "source codes," resulting in an N + 1 problem.
+  
+- **MemberJpaRepository.fetchByTemplateId()**
+  - Fetches the author member of the template.
+  - Contains unnecessary logic.
 
-### Overall Recommendations
+The total number of templates is N, the total number of categories is C, the average number of tags per template is T, and the average number of source codes per template is SC. The following number of queries will be executed:
 
-- As a long-term strategy, consider implementing a caching layer (like Redis) for templates, tags, and source codes to significantly reduce database queries and improve performance. 
+-> O(N * (C + T + SC))
 
-- For frequent queries, establish a read replica for the database to offload read operations.
+# 1. Improving the N + 1 Problem
+
+## Improving Category Retrieval for N + 1 Problem
+
+### Before Improvement
+- Each of the M "templates" fetches the "category" once.
+
+<img width="707" alt="image" src="https://github.com/user-attachments/assets/7318ba34-9a63-4b92-bc4a-9540d45b6863">
+
+## Improving Tag Retrieval for N + 1 Problem
+`TemplateTagJpaRepository.findAllByTemplate()` -> TemplateTag(1) + Tag(N)
+
+### Before Improvement
+- Each of the M "templates" fetches "template tags" once.
+- For the N "template tags" fetched, queries the "tags."
+
+<img width="488" alt="image" src="https://github.com/user-attachments/assets/fad94525-fb59-4383-ac7a-ca24713515eb">
+
+### After Applying Fetch Join
+
+```java
+@Query("""
+        SELECT tt, t
+        FROM TemplateTag tt
+        JOIN FETCH tt.tag t
+        WHERE tt.id.templateId = :templateId
+        """)
+List<TemplateTag> findAllByTemplate(Template template);
+```
+
+<img width="505" alt="image" src="https://github.com/user-attachments/assets/86e9f6c4-2ca5-4f3c-949a-fe95bbc13566">
+
+---
+
+## Improving Thumbnail Retrieval
+
+### Before Improvement
+
+<img width="648" alt="image" src="https://github.com/user-attachments/assets/14672b88-e12e-4121-94b2-20ff29f9d2d7">
+
+### After Applying Fetch Join
+
+```java
+@Query("""
+        SELECT t, sc
+        FROM Thumbnail t
+        JOIN FETCH t.sourceCode sc
+        WHERE t.template = :template
+        """)
+```
+
+<img width="517" alt="image" src="https://github.com/user-attachments/assets/9024263a-9622-4d92-836e-051c631b9ca6">
+
+# 2. Improving Logic
+
+- Fetch the Template's TemplateTags into a List.
+- Fetch the Template's Thumbnails into a List.
+
+### Before Improvement
+
+<img width="600" src="https://github.com/user-attachments/assets/3b8e12aa-95b2-4a40-a187-b3ce6e8a55fa">
+
+### After Improvement
+
+<img width="600" src="https://github.com/user-attachments/assets/be092eab-7e47-417a-86f9-097d830cf754">
+
+# 3. Creating Full-Text Search Index
+
+```SQL
+ALTER TABLE template ADD FULLTEXT INDEX idx_template_fulltext (title, description);
+ALTER TABLE source_code ADD FULLTEXT INDEX idx_source_code_fulltext (content, filename);
+```
