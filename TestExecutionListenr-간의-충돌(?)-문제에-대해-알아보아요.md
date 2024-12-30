@@ -69,8 +69,6 @@ TagServiceTest에서 작성한 테스트는 예상대로라면 더미데이터�
 1. SqlScriptsTestExecutionListener가 실행되어 데이터가 추가되었다.
 2. DatabaseCleaner도 실행되어 전체 데이터가 지워졌다.
 
-<img width="1211" alt="image" src="https://github.com/user-attachments/assets/76d0ccad-e4f3-4f8d-aa78-34faeaca83b5" />
-
 무엇인가 순서의 문제가 있는 것 같죠?
 
 TestContextManager를 디버깅해보면 현재 테스트에 수행되는 TestContext의 정보를 알 수 있어요.
