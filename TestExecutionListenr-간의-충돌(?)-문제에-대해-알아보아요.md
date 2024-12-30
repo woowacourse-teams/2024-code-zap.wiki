@@ -54,9 +54,9 @@ TagServiceTest에서 작성한 테스트는 예상대로라면 더미데이터�
 
 ## 테스트 리스너의 순서!
 
-모든 Service Layer의 테스트 클래스는 위의 클래스를 상속받아 격리를 하고 있어요. 따라서 데이터가 아예 없다는 것은 Sql 파일이 작동한 건지는 알 수 없지만, 적어도 DatabaseCleaner는 작동을 했다는 것을 의미해요.
-
 <img width="238" alt="image" src="https://github.com/user-attachments/assets/5b970185-b3e8-46e5-b5ea-396feb062e7a" />
+
+모든 Service Layer의 테스트 클래스는 위의 클래스를 상속받아 격리를 하고 있어요. 따라서 데이터가 아예 없다는 것은 Sql 파일이 작동한 건지는 알 수 없지만, 적어도 DatabaseCleaner는 작동을 했다는 것을 의미해요.
 
 그러면, SqlScriptsTestExecutionListener가 실행되지 않았던 것일까요?
 
@@ -75,7 +75,7 @@ TagServiceTest에서 작성한 테스트는 예상대로라면 더미데이터�
 
 TestContextManager를 디버깅해보면 현재 테스트에 수행되는 TestContext의 정보를 알 수 있어요.
 
-![image](https://github.com/user-attachments/assets/ad072940-afc1-49c6-9929-35756448b048)
+<img width="765" alt="image" src="https://github.com/user-attachments/assets/42bab771-0aaf-48aa-b718-51c8773b1ff8" />
 
 역시나!
 
@@ -85,13 +85,14 @@ TestContextManager를 디버깅해보면 현재 테스트에 수행되는 TestCo
 
 ## Order 조정하기
 
-<img width="402" alt="image" src="https://github.com/user-attachments/assets/b493acaf-0d68-4356-9424-80a61fd1237f" />
+<img width="428" alt="image" src="https://github.com/user-attachments/assets/8715a806-6fec-425c-99a6-1e4e54dbe55b" />
 
 SqlScriptsTestExecutionListener의 구현을 보면 Order이 5000인 것을 알 수 있어요.
 
 우리는 커스텀한 DatabaseListener가 SqlScriptsTestExecutionListener보다 빨리 실행되어야 해요. 즉 우선순위를 더 낮춰야 해요.
 
-따라서 getOrders를 재정의하고,  SqlScriptsTestExecutionListener보다 하나 더 높은 4999로 지정했어요.
+따라서 getOrders를 재정의하고, 가장 빨리 실행되도록 우선순위를 낮춰 SqlScriptsTestExecutionListener보다 늦게 실행되도록 했어요.
 
 이렇게 순서를 재정의하고 다시 TextContextManager를 디버깅하게 되면 흐름은 다음과 같아요.
 
+<img width="525" alt="image" src="https://github.com/user-attachments/assets/020fd835-6e7d-44d5-a0e4-1caca3568fed" />
