@@ -54,7 +54,7 @@ TagServiceTest에서 작성한 테스트는 예상대로라면 더미데이터�
 
 ## 테스트 리스너의 순서!
 
-모든 Service Layer의 테스트 클래스는 위의 클래스를 상속받아 격리를 하고 있어요. 따라서 데이터가 아예 없다는 것은 DatabaseCleaner는 작동을 했다는 것을 의미해요.
+모든 Service Layer의 테스트 클래스는 위의 클래스를 상속받아 격리를 하고 있어요. 따라서 데이터가 아예 없다는 것은 Sql 파일이 작동한 건지는 알 수 없지만, 적어도 DatabaseCleaner는 작동을 했다는 것을 의미해요.
 
 <img width="238" alt="image" src="https://github.com/user-attachments/assets/5b970185-b3e8-46e5-b5ea-396feb062e7a" />
 
@@ -62,12 +62,12 @@ TagServiceTest에서 작성한 테스트는 예상대로라면 더미데이터�
 
 <img width="1073" alt="image" src="https://github.com/user-attachments/assets/c78b04a1-02d0-4e1e-8db0-fae369b09cb0" />
 
-디버깅을 해보면 실행이 되는 것을 파악할 수 있어요.
+디버깅을 해보면 분명히 SqlScriptsTestExecutionListener에 도달하고 실행이 되는 것을 파악할 수 있어요.
 
 그러면 여기서 알 수 있는 사실이 있어요.
 
 1. SqlScriptsTestExecutionListener가 실행되어 데이터가 추가되었다.
-2. DatabaseCleaner가 실행되어 전체 데이터가 지워졌다.
+2. DatabaseCleaner도 실행되어 전체 데이터가 지워졌다.
 
 <img width="1211" alt="image" src="https://github.com/user-attachments/assets/76d0ccad-e4f3-4f8d-aa78-34faeaca83b5" />
 
@@ -79,23 +79,19 @@ TestContextManager를 디버깅해보면 현재 테스트에 수행되는 TestCo
 
 역시나!
 
-그런데 두 TestExecutionListener가 동시에 실행될 경우, 커스텀으로 등록한 DatabaseCleaner는 기본 Listener가 실행된 후에 실행되어요.
-따라서 SqlScriptsTestExecutionListener가 실행된 후 DatabaseListener가 실행되기 때문에 더미데이터가 넣어졌다가 다시 격리를 위해 truncate 되어버려요.
+문제는 SqlScriptsTestExecutionListener가 먼저 실행이 되고, 가장 순서가 뒤인 DatabaseCleaner가 실행되면서 발생했어요.
 
-따라서 DatabaseListener의 우선순위를 낮추기 위해 Listener의 순서를 반환하는 메서드를 재정의했어요.
-SqlScriptsTestExecutionListener의 우선순위가 5000이기 때문에 SqlScriptsTestExecutionListener보다 하나 더 높은 4999로 지정했어요.
+그렇다면 어떻게 해결할 수 있을까요?
+
+## Order 조정하기
+
 <img width="402" alt="image" src="https://github.com/user-attachments/assets/b493acaf-0d68-4356-9424-80a61fd1237f" />
 
----
+SqlScriptsTestExecutionListener의 구현을 보면 Order이 5000인 것을 알 수 있어요.
 
-이렇게 순서를 재정의하게 되면, 흐름은 다음과 같아요.
+우리는 커스텀한 DatabaseListener가 SqlScriptsTestExecutionListener보다 빨리 실행되어야 해요. 즉 우선순위를 더 낮춰야 해요.
 
-1. 두 TestExecutionListener가 충돌
-2. 커스텀 리스너에 충돌 설정 (mergeMode = TestExecutionListeners.MergeMode.MERGE_WITH_DEFAULTS)에 의해 AnnotationAwareOrderComparator가 동작
-<img width="882" alt="image" src="https://github.com/user-attachments/assets/c469d99b-e977-40b0-a8f4-6deafbe60261" />
-<img width="669" alt="image" src="https://github.com/user-attachments/assets/44a34089-2329-4ecd-9668-8f7edda1b1ad" />
+따라서 getOrders를 재정의하고,  SqlScriptsTestExecutionListener보다 하나 더 높은 4999로 지정했어요.
 
-3. @Order 기준으로 우선순위가 높은 Listner부터 실행
-4. 4999인 DatabaseListener 실행 후, 5000인 SqlScriptsTestExecutionListener 실행
+이렇게 순서를 재정의하고 다시 TextContextManager를 디버깅하게 되면 흐름은 다음과 같아요.
 
-혹시 이해가 안되거나 더 나은 처리 방식이 있다면 이 부분도 말해주세요~!
