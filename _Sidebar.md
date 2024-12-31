@@ -63,6 +63,7 @@
 - [[AWS CloudWatch 모니터링]]
 - [[스프링 메트릭 모니터링 구축 방법]]
 - [[로깅과 Logback에 대해 알아보아요.]]
+- [Logback MDC로 쉽게 요청 추적하기 (+ Grafana로 추적 더더 쉽게!)](https://mincanit.tistory.com/94)
 - [[백엔드 CD 파이프라인 Ver.2]]
 - [[요청, 응답 로그에 correlationId 를 추가하자!]]
 - [[3차 스프린트 기준 ERD]]
